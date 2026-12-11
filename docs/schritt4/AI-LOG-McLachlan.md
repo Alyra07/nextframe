@@ -1,5 +1,6 @@
 # AI-LOG - Mirjam McLachlan
 
+
 ## Eintrag 1 - Grundlegende Einrichtung von ESLint
 
 **Datum:** 11.12.2026
@@ -87,3 +88,48 @@ Vor der Übernahme der vorgeschlagenen String-Typdefinitionen habe ich die beste
 - Runtime-Check `npm run dev`
 
 **Testergebnis:** Ich habe alles behoben und der Runtime-Check war auch erfolgreich. Die ESLint Fehleranalyse zeigt momentan keine Warnings oder Errors an.
+
+
+## Eintrag 3 - Konfiguration spezifischer ESLint-Regeln
+
+**Datum:** 11.12.2026
+
+**Tool:** ChatGPT (GPT 6.2)
+
+### Prompt:
+
+„Wie konfiguriere ich ESLint so, dass explizite any-Typen und ungenutzte Variablen als Fehler erkannt werden? Und wie führe ich eine Regel gegen typische AI-Code-Smells ein (z. B. no-unused-vars , Magic-Number-Regeln)? Gib mir bitte eine Anleitung und erkläre, wofür genau die jeweiligen Regeln sinnvoll sind“
+
+**Zweck:**
+
+Nach der grundlegenden Einrichtung von ESLint und der Behebung der bestehenden Regelverstöße wollte ich gezielt Regeln gegen typische Qualitätsprobleme in AI-generiertem und handgeschriebenem Code konfigurieren. Dabei wollte ich verstehen, welche Probleme die einzelnen Regeln erkennen, wie sie sich auf unser bestehendes Nuxt-Projekt auswirken und weshalb eine Unterscheidung zwischen JavaScript- und TypeScript-Regeln sinnvoll ist.
+
+### Übernommen:
+
+- Erweiterung der bestehenden `eslint.config.mjs` innerhalb von `withNuxt()`
+- Aktivierung von `@typescript-eslint/no-explicit-any` als Error, um die explizite Verwendung von `any` und damit die weitgehende Umgehung der Typprüfung zu verhindern
+- Aktivierung von `no-unused-vars` als Error für JavaScript-Dateien + `@typescript-eslint/no-unused-vars` für TypeScript- & Vue-Dateien
+- Einschränkung der jeweiligen Regeln auf die entsprechenden Dateitypen mittels `files`
+
+### Korrigiert/Abgelehnt:
+
+Die zusätzliche Aktivierung einer Magic-Number-Regel wurde als mögliche Erweiterung vorgeschlagen, jedoch habe ich sie vorerst nicht umgesetzt. Eine solche Regel könnte abhängig von ihrer Konfiguration auch harmlose Zahlenwerte beanstanden und dadurch zusätzlichen Refactoring-Aufwand verursachen, ohne einen entsprechenden Mehrwert für unser Projekt zu bieten.
+
+Die Erkennung ungenutzter Variablen und Imports erfüllt bereits die geforderte Regel gegen typische AI-Code-Smells. Daher habe ich die zusätzliche Regelkonfiguration auf die für unser Projekt relevanten Qualitätsanforderungen beschränkt. Außerdem habe ich die Regeln bewusst nach Dateitypen getrennt. Da JavaScript keine TypeScript-Typannotationen unterstützt, ist dort keine zusätzliche Regel gegen explizite `any`-Typen erforderlich.
+
+### Prüfmethode:
+
+- Manuelle Überprüfung der erweiterten `eslint.config.mjs` und der Zuordnung der Regeln zu den jeweiligen Dateitypen
+- Temporäre TypeScript-Testdatei `app/composables/lint-test.ts` mit einem expliziten `any`-Typ + einer ungenutzten Variable
+- Temporäre JavaScript-Testdatei `app/composables/lint-test.js` mit einer ungenutzten Variable
+- Ausführung von `npm run lint` mit den bewusst eingebauten Regelverstößen (Testdateien) -> Kontrolle der Terminalausgabe
+
+**Testergebnis:**
+
+Die Terminalausgabe meldete insgesamt drei Fehler und keine Warnungen: `✖ 3 problems (3 errors, 0 warnings)`. ESLint hat alle drei absichtlich eingebauten Regelverstöße korrekt als Errors erkannt:
+
+| Testdatei | Regel | Ergebnis |
+|---|---|---|
+| `lint-test.js` | `no-unused-vars` | Ungenutzte JavaScript-Variable erkannt |
+| `lint-test.ts` | `@typescript-eslint/no-explicit-any` | Expliziter any-Typ erkannt |
+| `lint-test.ts` | `@typescript-eslint/no-unused-vars` | Ungenutzte TypeScript-Variable erkannt |
