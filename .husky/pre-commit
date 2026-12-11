@@ -1,0 +1,8 @@
+if lint_output=$(npm run lint 2>&1); then
+  echo "ESLint passed! Commit allowed."
+else
+  echo "Commit blocked: Fix ESLint errors and try again." >&2
+  echo "$lint_output" >&2
+  echo "Run 'npm run lint' to check your code." >&2
+  exit 1
+fi
