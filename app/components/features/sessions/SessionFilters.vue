@@ -3,14 +3,34 @@
 import BaseButton from '~/components/base/BaseButton.vue'
 
 defineProps({
-  tracks: Array,
-  days: Array,
-  levels: Array
+  tracks: {
+    type: Array,
+    required: true
+  },
+  days: {
+    type: Array,
+    required: true
+  },
+  levels: {
+    type: Array,
+    required: true
+  }
 })
 
-const selectedTrack = defineModel('track')
-const selectedDay = defineModel('day')
-const selectedLevel = defineModel('level')
+const selectedTrack = defineModel('track', {
+  type: String,
+  required: true
+})
+
+const selectedDay = defineModel('day', {
+  type: String,
+  required: true
+})
+
+const selectedLevel = defineModel('level', {
+  type: String,
+  required: true
+})
 
 defineEmits(['reset'])
 </script>

@@ -7,9 +7,13 @@
     "dev": "nuxt dev --host 127.0.0.1",
     "generate": "nuxt generate && node scripts/create-shell-assets.mjs",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^10.16.0",
     "nuxt": "^4.7.0",
     "vue": "^3.5.43",
     "vue-router": "^5.4.0"

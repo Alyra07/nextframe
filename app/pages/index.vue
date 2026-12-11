@@ -24,18 +24,20 @@ const levels = computed(() =>
 </script>
 
 <template>
-  <h1>Session-Übersicht</h1>
-  <h3>Entdecke die Sessions der FrontendNow-Konferenz.</h3>
+  <div>
+    <h1>Session-Übersicht</h1>
+    <h3>Entdecke die Sessions der FrontendNow-Konferenz.</h3>
 
-  <SessionFilters
-    v-model:track="selectedTrack"
-    v-model:day="selectedDay"
-    v-model:level="selectedLevel"
-    :tracks="tracks"
-    :days="days"
-    :levels="levels"
-    @reset="resetFilters"
-  />
+    <SessionFilters
+      v-model:track="selectedTrack"
+      v-model:day="selectedDay"
+      v-model:level="selectedLevel"
+      :tracks="tracks"
+      :days="days"
+      :levels="levels"
+      @reset="resetFilters"
+    />
 
-  <SessionList :sessions="filteredSessions" />
+    <SessionList :sessions="filteredSessions" />
+  </div>
 </template>

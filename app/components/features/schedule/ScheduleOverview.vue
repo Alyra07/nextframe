@@ -38,7 +38,7 @@ const { getSpeakersBySessionId } = useConferenceData()
             <tr>
               <th>Session</th>
               <th>Speaker</th>
-              <th></th>
+              <th />
             </tr>
           </thead>
 
